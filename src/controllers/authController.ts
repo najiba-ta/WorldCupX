@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
+import mongoose from 'mongoose';
 import { User } from '../models/User';
 import jwt from 'jsonwebtoken';
 import { AuthRequest } from '../middleware/auth';
@@ -149,5 +150,51 @@ export const getMe = async (req: AuthRequest, res: Response, next: NextFunction)
     });
   } catch (error) {
     next(error);
+  }
+};
+
+/**
+ * Controller to trigger registration notifications (welcome for new user & alert for admins).
+ * Called immediately after user creation via Better Auth or custom auth.
+ */
+export const notifyRegister = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { name, email } = req.body;
+    if (!email) {
+      res.status(400).json({ error: 'Email is required' });
+      return;
+    }
+
+    const db = mongoose.connection.db;
+    let userId: string | null = null;
+
+    if (db) {
+      const dbUser = await db.collection('user').findOne({ email: email.toLowerCase() });
+      if (dbUser) {
+        userId = dbUser._id.toString();
+      }
+    }
+
+    if (userId) {
+      // Welcome Notification to the newly registered user
+      await createNotification({
+        userId,
+        type: 'register',
+        title: '🎉 Welcome to WorldCupX!',
+        message: `Hello ${name || 'Football Fan'}! Your account has been created successfully. Explore teams, top players, match predictions, and build your football universe!`,
+      });
+    }
+
+    // Alert all admins about the new registration
+    await notifyAdmins({
+      type: 'user_activity',
+      title: '👤 New User Registered',
+      message: `A new user just joined WorldCupX: "${name || 'User'}" (${email}).`,
+      metadata: { itemName: name || email, actionBy: email },
+    });
+
+    res.status(200).json({ success: true, message: 'Registration notifications triggered.' });
+  } catch (error: any) {
+    res.status(500).json({ success: false, error: error.message });
   }
 };

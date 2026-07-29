@@ -37,7 +37,7 @@ export const genAI: any = new Proxy({} as any, {
  */
 export const isAIConfigured = (): boolean => {
   const apiKey = process.env.GEMINI_API_KEY;
-  return !!apiKey && apiKey !== 'your_gemini_api_key_here' && apiKey.length > 10;
+  return !!apiKey && apiKey !== 'your_gemini_api_key_here' && apiKey.trim().length > 5;
 };
 
 /**

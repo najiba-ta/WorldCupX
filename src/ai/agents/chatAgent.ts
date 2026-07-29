@@ -1,4 +1,4 @@
-import { genAI, isAIConfigured, parseGeminiResponse } from '../../config/ai';
+import { genAI, isAIConfigured, parseGeminiResponse, getGenerativeModelWithFallback } from '../../config/ai';
 import { chatPromptTemplate, chatWithFollowUpsPromptTemplate } from '../prompts/templates';
 import { getMockChatResponse } from './mockHelper';
 
@@ -22,7 +22,7 @@ export const askDocumentQuestion = async (
   }
 
   try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const model = getGenerativeModelWithFallback('gemini-flash-latest');
     const prompt = chatPromptTemplate(teamContext, history, currentQuestion);
     const result = await model.generateContent(prompt);
     return result.response.text() || 'I was unable to formulate an answer.';
@@ -55,7 +55,7 @@ export const askDocumentQuestionWithFollowUps = async (
   };
 
   try {
-    const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+    const model = getGenerativeModelWithFallback('gemini-1.5-flash');
     const prompt = chatWithFollowUpsPromptTemplate(teamContext, history, currentQuestion);
     const result = await model.generateContent(prompt);
     const raw = result.response.text() || '{}';

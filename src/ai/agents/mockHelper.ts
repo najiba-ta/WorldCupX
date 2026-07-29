@@ -106,11 +106,11 @@ export const getMockChatResponse = (currentQuestion: string, teamContext: string
   }
 
   return {
-    response: `Welcome to the WorldMind Football AI Assistant! ${teamContext ? `You are currently asking about the team context loaded. ` : ''}I can explain rules (like offside), compare players (like Messi vs Ronaldo), or analyze midfield structures and predict upcoming World Cup matches. Let me know what you want to talk about!`,
+    response: `As WorldCupX Football Assistant, I can analyze teams, players, tactics, and World Cup history. Regarding "${currentQuestion}", here is an analytical overview: The FIFA World Cup features high positional tactics, dynamic pressing blocks, and world-class playmakers. Feel free to ask specific questions about any squad, match prediction, or player comparison!`,
     suggestedFollowUp: [
+      'Who is the favorite for the 2026 World Cup?',
       'Explain the Offside rule simply.',
-      'Compare Messi vs Ronaldo.',
-      'Predict the next match between Argentina and France.'
+      'Compare Messi vs Ronaldo.'
     ]
   };
 };

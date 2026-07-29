@@ -2686,3 +2686,10 @@
 [2026-07-27T05:46:52.778Z] Final token parsed for DB validation: zEDVE2FeArj3EhNJsLkUrz5rZt96r2ir
 [2026-07-27T05:46:52.866Z] Session found in DB. UserId in session: 6a66eed8aa03ebe76173efb8
 [2026-07-27T05:46:52.935Z] Verification succeeded! User authenticated: nishatnashita@gmail.com (ID: 6a66eed8aa03ebe76173efb8)
+[2026-07-27T05:55:49.458Z] --- Auth Middleware Triggered ---
+[2026-07-27T05:55:49.459Z] Request URL: GET /api/v1/predictions/history
+[2026-07-27T05:55:49.459Z] Authorization Header: Present
+[2026-07-27T05:55:49.460Z] Raw Cookie Header: __next_hmr_refresh_hash__=2329; better-auth.session_token=p2Lo2slJ2zSNxpZCKrWjmsJ9uOsTzp7n.e09JMjPCJ6EwNMH21oQthwvaKVYoXO6GfcX5vqh8XyY%3D
+[2026-07-27T05:55:49.460Z] Final token parsed for DB validation: p2Lo2slJ2zSNxpZCKrWjmsJ9uOsTzp7n
+[2026-07-27T05:55:49.793Z] Session found in DB. UserId in session: 6a66f2e4aa03ebe76173efbb
+[2026-07-27T05:55:49.878Z] Verification succeeded! User authenticated: alisson@gmail.com (ID: 6a66f2e4aa03ebe76173efbb)

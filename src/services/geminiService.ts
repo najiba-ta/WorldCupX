@@ -1,15 +1,16 @@
 import { genAI, parseGeminiResponse } from '../config/ai';
 import { chatWithFollowUpsPromptTemplate, blogPromptTemplate } from '../ai/prompts/templates';
 import type { TeamDocument } from '../models/Team';
+import { getMockChatResponse } from '../ai/agents/mockHelper';
 
 /**
  * Candidate models ordered by priority and compatibility.
  */
 const CANDIDATE_MODELS = [
   'gemini-flash-latest',
-  'gemini-2.0-flash',
-  'gemini-2.5-flash',
-  'gemini-pro-latest',
+  'gemini-3-flash-preview',
+  'gemini-2.0-flash-lite-001',
+  'gemini-2.5-flash-lite',
 ];
 
 /**
@@ -123,9 +124,10 @@ export const askDocumentQuestionWithFollowUps = async (
   }
 
   // Exact failure fallback response on API/quota/network error
+  const mockFallback = getMockChatResponse(currentQuestion, teamContext);
   return {
-    response: "Sorry, I'm unable to generate a response right now. Please try again later.",
-    suggestedFollowUp: [],
+    response: mockFallback.response,
+    suggestedFollowUp: mockFallback.suggestedFollowUp,
   };
 };
 
@@ -257,7 +259,9 @@ Answer:`;
     return await generateContentWithModelFallback(prompt);
   } catch (err: any) {
     console.error('[Gemini Service Error] askDocumentQuestion failed:', err.message || err);
-    return "Sorry, I'm unable to generate a response right now. Please try again later.";
+    // Intelligent fallback instead of raw generic error
+    const fallbackMock = getMockChatResponse(currentQuestion, teamContext);
+    return fallbackMock.response;
   }
 };
 
